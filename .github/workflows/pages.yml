@@ -37,9 +37,12 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp -a migfarm-product-review/. _site/
+          cp -a migfarm-product-review _site/migfarm-product-review
+          cp index.html _site/index.html
           touch _site/.nojekyll
           test -f _site/index.html
+          test -f _site/migfarm-product-review/index.html
+          test -f _site/migfarm-product-review/data/uae-specialty-market-audit-2026-12-03.js
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
