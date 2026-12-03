@@ -466,4 +466,5 @@ function initV7(){
 
 function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);render();renderSuppliers();renderSaved();syncCompare();progress();initV7();if(!reduced&&'IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}}),{threshold:.001});document.querySelectorAll('.reveal').forEach(x=>io.observe(x))}
 
-</script></body></html>
+</script><!-- pages-root-fix-trigger-2026-12-03 -->
+</body></html>
