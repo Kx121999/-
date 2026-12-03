@@ -496,16 +496,6 @@ button,input,select,textarea{font-family:inherit}
   </div>
 
   
-  <div class="mi-workbench" id="market-workbench">
-    <div class="mi-heading"><div><span class="mi-eyebrow">MARKET INTELLIGENCE / EXECUTIVE VIEW</span><h3>ملخص القرار والمقارنة</h3><p>قارن أدلة السوق قبل قراءة التفاصيل. الأسعار مؤشرات رصد وليست بيانات مبيعات أو أسعار شراء MIG FARM.</p></div><div class="mi-actions"><button type="button" id="mi-print" class="mi-btn">طباعة تقرير الإدارة</button><button type="button" id="mi-export" class="mi-btn mi-btn-dark">تصدير CSV</button></div></div>
-    <div class="mi-kpis"><div><b>6</b><span>منتجات محل دراسة</span></div><div><b>4</b><span>منتجات تم شراؤها</span></div><div><b>2</b><span>فرص تحت الدراسة</span></div><div><b>03/12/2026</b><span>تاريخ لقطة البيانات</span></div></div>
-    <div class="mi-controls"><label for="mi-search">بحث المنتج<input type="search" id="mi-search" placeholder="اسم المنتج أو البراند"></label><label for="mi-filter">حالة المنتج<select id="mi-filter"><option value="all">الكل (6)</option><option value="purchased">تم الشراء (4)</option><option value="watch">تحت الدراسة (2)</option></select></label><label for="mi-sort">ترتيب المقارنة<select id="mi-sort"><option value="name">حسب الاسم</option><option value="channels">أكثر قنوات رصدًا</option><option value="price">أقل سعر للكيلو</option><option value="gap">أعلى فجوة توافر (تقييم نوعي)</option></select></label></div>
-    <div class="mi-table-scroll"><table class="mi-table"><thead><tr><th>المنتج</th><th>الحالة</th><th>قنوات مرصودة</th><th>السعر لكل كجم (AED)</th><th>المنافسة</th><th>فجوة التوافر</th><th>الخطوة المقترحة</th><th>الملف</th></tr></thead><tbody id="mi-table-body"></tbody></table></div>
-    <p class="mi-caveat">عدد القنوات هو الحد الأدنى الذي ظهر في عينة البحث؛ لا يمثل جميع محلات الإمارات. «فجوة التوافر» تقييم نوعي وليس نسبة أو حجم طلب. قد تختلف الأسعار والعبوات وشروط التوصيل.</p>
-    <div class="mi-panels"><div class="mi-panel"><h4>مقارنة الأسعار المرصودة / كجم</h4><p>الخطوط تعرض النطاقات المرصودة، وليست متوسط السوق أو عدد المبيعات. قد تشمل عروضًا غير متوفرة.</p><div id="mi-price-chart" class="mi-price-chart"></div></div><div class="mi-panel"><h4>قنوات البيع التي رُصدت</h4><p>حد أدنى من القنوات الموجودة في العينة لكل فئة، وليس تعدادًا شاملًا.</p><div id="mi-channel-chart" class="mi-channel-chart"></div></div></div>
-    <div class="mi-decision-box"><div class="mi-heading"><div><span class="mi-eyebrow">MANAGEMENT ACTIONS</span><h3>قرارات الإدارة المقترحة</h3></div></div><div id="mi-actions-grid" class="mi-action-grid"></div><p class="mi-caveat">هذه توصيات اختبار أولية، وليست اعتمادًا للشراء أو دليلًا على حجم المبيعات. تؤكد الإدارة التسجيل، التكلفة الواصلة، وصلاحية الاستخدام قبل التوسع.</p></div>
-    <div class="mi-official-separation"><strong>بيانات الاقتصاد الكلي ≠ مبيعات المنتجات الستة</strong><p>بيانات الاستيراد في أعلى الصفحة تخص فئة جمركية واسعة HS 310100 ولا تثبت طلبًا أو نموًا لأي منتج بعينه. عند بدء البيع، تُحسب المبيعات الفعلية من Odoo ولا تُملأ بقيم تقديرية.</p></div>
-  </div>
 <div class="specialty-subhead">
     <div><div class="eyebrow">PURCHASED / VERIFIED MARKET SIGNALS</div><h3>المنتجات التي تم شراؤها</h3></div>
     <p>كل بطاقة تعرض أدلة السوق التي استطعنا التحقق منها. عدد القنوات هو <strong>حد أدنى للعروض التي تم رصدها</strong> وليس إجمالي كل المتاجر في الإمارات.</p>
@@ -638,6 +628,19 @@ button,input,select,textarea{font-family:inherit}
         <div class="specialty-links"><a href="https://www.carrefouruae.com/mafuae/en/c/NF8070200?currentPage=3" target="_blank" rel="noopener">Carrefour UAE ↗</a><a href="https://www.desertcart.ae/products/27054497-espoma-organic-alfalfa-meal-fertilizer-2-0-2-all-natural" target="_blank" rel="noopener">Desertcart UAE ↗</a><a href="https://www.espoma.com/product/alfalfa-meal/" target="_blank" rel="noopener">Espoma ↗</a></div>
       </div>
     </article>
+  </div>
+
+
+  <!-- Executive market dashboard moved below product cards · 2026-12-03 -->
+  <div class="mi-workbench" id="market-workbench">
+    <div class="mi-heading"><div><span class="mi-eyebrow">MARKET INTELLIGENCE / EXECUTIVE VIEW</span><h3>ملخص القرار والمقارنة</h3><p>قارن أدلة السوق قبل قراءة التفاصيل. الأسعار مؤشرات رصد وليست بيانات مبيعات أو أسعار شراء MIG FARM.</p></div><div class="mi-actions"><button type="button" id="mi-print" class="mi-btn">طباعة تقرير الإدارة</button><button type="button" id="mi-export" class="mi-btn mi-btn-dark">تصدير CSV</button></div></div>
+    <div class="mi-kpis"><div><b>6</b><span>منتجات محل دراسة</span></div><div><b>4</b><span>منتجات تم شراؤها</span></div><div><b>2</b><span>فرص تحت الدراسة</span></div><div><b>03/12/2026</b><span>تاريخ لقطة البيانات</span></div></div>
+    <div class="mi-controls"><label for="mi-search">بحث المنتج<input type="search" id="mi-search" placeholder="اسم المنتج أو البراند"></label><label for="mi-filter">حالة المنتج<select id="mi-filter"><option value="all">الكل (6)</option><option value="purchased">تم الشراء (4)</option><option value="watch">تحت الدراسة (2)</option></select></label><label for="mi-sort">ترتيب المقارنة<select id="mi-sort"><option value="name">حسب الاسم</option><option value="channels">أكثر قنوات رصدًا</option><option value="price">أقل سعر للكيلو</option><option value="gap">أعلى فجوة توافر (تقييم نوعي)</option></select></label></div>
+    <div class="mi-table-scroll"><table class="mi-table"><thead><tr><th>المنتج</th><th>الحالة</th><th>قنوات مرصودة</th><th>السعر لكل كجم (AED)</th><th>المنافسة</th><th>فجوة التوافر</th><th>الخطوة المقترحة</th><th>الملف</th></tr></thead><tbody id="mi-table-body"></tbody></table></div>
+    <p class="mi-caveat">عدد القنوات هو الحد الأدنى الذي ظهر في عينة البحث؛ لا يمثل جميع محلات الإمارات. «فجوة التوافر» تقييم نوعي وليس نسبة أو حجم طلب. قد تختلف الأسعار والعبوات وشروط التوصيل.</p>
+    <div class="mi-panels"><div class="mi-panel"><h4>مقارنة الأسعار المرصودة / كجم</h4><p>الخطوط تعرض النطاقات المرصودة، وليست متوسط السوق أو عدد المبيعات. قد تشمل عروضًا غير متوفرة.</p><div id="mi-price-chart" class="mi-price-chart"></div></div><div class="mi-panel"><h4>قنوات البيع التي رُصدت</h4><p>حد أدنى من القنوات الموجودة في العينة لكل فئة، وليس تعدادًا شاملًا.</p><div id="mi-channel-chart" class="mi-channel-chart"></div></div></div>
+    <div class="mi-decision-box"><div class="mi-heading"><div><span class="mi-eyebrow">MANAGEMENT ACTIONS</span><h3>قرارات الإدارة المقترحة</h3></div></div><div id="mi-actions-grid" class="mi-action-grid"></div><p class="mi-caveat">هذه توصيات اختبار أولية، وليست اعتمادًا للشراء أو دليلًا على حجم المبيعات. تؤكد الإدارة التسجيل، التكلفة الواصلة، وصلاحية الاستخدام قبل التوسع.</p></div>
+    <div class="mi-official-separation"><strong>بيانات الاقتصاد الكلي ≠ مبيعات المنتجات الستة</strong><p>بيانات الاستيراد في أعلى الصفحة تخص فئة جمركية واسعة HS 310100 ولا تثبت طلبًا أو نموًا لأي منتج بعينه. عند بدء البيع، تُحسب المبيعات الفعلية من Odoo ولا تُملأ بقيم تقديرية.</p></div>
   </div>
 
   <div class="evidence-legend">
