@@ -1,0 +1,151 @@
+/* MIG FARM · Specialty Market Intelligence v8
+   Scoped styles. Maintains the original 38-product application unchanged. */
+#specialty-organics.mi-page{--mi-ink:#122c36;--mi-muted:#455a64;--mi-line:#d9e3df;--mi-mint:#eff6f2;--mi-blue:#116a79;--mi-green:#17664a;--mi-rust:#b76536;font-family:"Cairo",Tahoma,Arial,sans-serif;color:var(--mi-ink);padding:44px 0 84px;line-height:1.75}
+#specialty-organics.mi-page *{box-sizing:border-box}
+#specialty-organics.mi-page p,#specialty-organics.mi-page h1,#specialty-organics.mi-page h2,#specialty-organics.mi-page h3,#specialty-organics.mi-page h4{margin:0}
+#specialty-organics.mi-page button,#specialty-organics.mi-page select,#specialty-organics.mi-page input{font:inherit}
+#specialty-organics.mi-page button{cursor:pointer}
+#specialty-organics.mi-page a{color:#075578;text-underline-offset:3px}
+#specialty-organics.mi-page a:hover{text-decoration:underline}
+#specialty-organics.mi-page button:focus-visible,#specialty-organics.mi-page a:focus-visible,#specialty-organics.mi-page input:focus-visible,#specialty-organics.mi-page select:focus-visible{outline:3px solid #2b87b0;outline-offset:2px}
+#specialty-organics .mi-hero{display:grid;grid-template-columns:1.24fr .76fr;gap:28px;padding:30px 33px;background:linear-gradient(128deg,#0c2834,#13556a);border-radius:22px;color:#fff;align-items:center;overflow:hidden;position:relative}
+#specialty-organics .mi-eyebrow{font:700 12px/1.5 "Cairo",sans-serif;letter-spacing:.07em;color:#a6d3ce}
+#specialty-organics .mi-hero h1{color:#fff;font-size:clamp(28px,3.2vw,44px);font-weight:800;line-height:1.4;margin:9px 0}
+#specialty-organics .mi-hero p{color:#eff7f7;font-size:15px;font-weight:600;max-width:710px}
+#specialty-organics .mi-meta-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#specialty-organics .mi-meta-line span{padding:6px 10px;border:1px solid #ffffff40;background:#ffffff0d;border-radius:8px;font-size:12px;color:#fff;font-weight:700}
+#specialty-organics .mi-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#specialty-organics .mi-kpi{padding:12px 14px;border:1px solid #ffffff30;border-radius:13px;background:#ffffff0b}
+#specialty-organics .mi-kpi strong{display:block;color:#ffdfa5;font:800 clamp(22px,2.1vw,30px)/1.25 "Cairo",sans-serif}
+#specialty-organics .mi-kpi span{display:block;font-size:12px;color:#fff;font-weight:600;line-height:1.55}
+#specialty-organics .mi-subnav{position:sticky;top:96px;z-index:11;display:flex;align-items:center;gap:7px;overflow:auto;margin:18px 0 28px;padding:9px;background:#fff;border:1px solid var(--mi-line);box-shadow:0 5px 20px #102b3710;border-radius:12px;scrollbar-width:thin}
+#specialty-organics .mi-subnav a{flex:none;white-space:nowrap;padding:6px 12px;font-size:13px;font-weight:800;border-radius:8px;color:#153745;text-decoration:none}
+#specialty-organics .mi-subnav a:hover{background:#eaf3ef}
+#specialty-organics .mi-subnav button{white-space:nowrap;margin-inline-start:auto;border:1px solid #cfddd8;border-radius:8px;background:#fff;padding:6px 12px;color:#17475a;font-weight:800;font-size:12px}
+#specialty-organics .mi-section{margin-top:33px;scroll-margin-top:160px}
+#specialty-organics .mi-section-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:15px}
+#specialty-organics .mi-section-head h2{font-size:clamp(22px,2vw,29px);font-weight:800;color:#142f3d;line-height:1.4}
+#specialty-organics .mi-section-head p{font-size:13.5px;max-width:580px;color:#36515a;font-weight:600}
+#specialty-organics .mi-plain-info{background:#fff;border:1px solid var(--mi-line);border-radius:13px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+#specialty-organics .mi-plain-info strong{display:block;color:#172f39;font-size:16px}
+#specialty-organics .mi-plain-info p{font-size:13.5px;color:#415860}
+#specialty-organics .mi-plain-info a{white-space:nowrap;font-size:13px;font-weight:800}
+#specialty-organics .mi-banner{margin-top:13px;padding:13px 17px;border-right:3px solid #a47336;background:#f6f1e7;border-radius:8px;font-size:13px;font-weight:600;color:#493f2d}
+#specialty-organics .mi-panel{background:#fff;border:1px solid var(--mi-line);border-radius:16px;padding:20px;box-shadow:0 8px 22px #183d4610}
+#specialty-organics .mi-filters{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+#specialty-organics .mi-filters input,#specialty-organics .mi-filters select{background:#fff;color:#17333d;border:1px solid #cbd9d4;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:600;min-height:41px}
+#specialty-organics .mi-filters input{flex:1;min-width:180px;max-width:300px}
+#specialty-organics .mi-filters select{min-width:145px}
+#specialty-organics .mi-count{font-size:12px;font-weight:700;color:#475f67;margin-inline-start:auto}
+#specialty-organics .mi-table-scroll{max-width:100%;overflow-x:auto;border:1px solid #dfe6e2;border-radius:11px}
+#specialty-organics .mi-table{border-collapse:collapse;width:100%;min-width:770px;line-height:1.65;text-align:right}
+#specialty-organics .mi-table th{padding:12px 10px;color:#fff;background:#173d4d;font-size:12.5px;font-weight:800;white-space:nowrap}
+#specialty-organics .mi-table td{padding:11px 10px;border-top:1px solid #e4e9e5;font-size:12.5px;font-weight:700;color:#1a3540;vertical-align:middle}
+#specialty-organics .mi-table tbody tr:nth-child(even){background:#f8faf8}
+#specialty-organics .mi-table tbody tr:hover{background:#eef6f2}
+#specialty-organics .mi-table .mi-num{direction:ltr;text-align:right;font-family:"Cairo",sans-serif;font-weight:800;white-space:nowrap}
+#specialty-organics .mi-link-btn{padding:0;border:0;background:none;font-size:13.5px;font-weight:800;text-align:right;color:#0b6179;text-decoration:underline;text-underline-offset:3px}
+#specialty-organics .mi-pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;background:#e9f3ee;color:#145740;font-size:11px;font-weight:800;white-space:nowrap}
+#specialty-organics .mi-pill.is-review{background:#f8eadd;color:#8a4c27}
+#specialty-organics .mi-pill.is-neutral{background:#ecf0f2;color:#324b59}
+#specialty-organics .mi-visuals{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+#specialty-organics .mi-chart-title{font-size:17px;font-weight:800;margin-bottom:5px;color:#1b3945}
+#specialty-organics .mi-chart-note{font-size:12px;color:#54686e;margin-bottom:14px;line-height:1.75}
+#specialty-organics .mi-chart-row{display:grid;grid-template-columns:minmax(100px,145px) 1fr auto;gap:9px;align-items:center;margin:10px 0}
+#specialty-organics .mi-chart-name{direction:ltr;text-align:right;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+#specialty-organics .mi-chart-track{height:13px;border-radius:999px;background:#e7efea;position:relative;overflow:hidden}
+#specialty-organics .mi-chart-fill{height:100%;border-radius:999px;background:#206e83}
+#specialty-organics .mi-chart-range{height:100%;background:#d18c53;border-radius:999px;position:absolute;top:0}
+#specialty-organics .mi-chart-number{font:800 12px "Cairo",sans-serif;color:#1e3a45;direction:ltr;white-space:nowrap}
+#specialty-organics .mi-legend{font-size:11.5px;color:#48616b;margin-top:12px}
+#specialty-organics .mi-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#specialty-organics .mi-card{overflow:hidden;background:#fff;border:1px solid var(--mi-line);border-radius:15px;display:flex;flex-direction:column;box-shadow:0 8px 24px #173a460d}
+#specialty-organics .mi-card-figure{position:relative;display:grid;place-items:center;min-height:188px;height:188px;background:#f8faf8;border-bottom:1px solid #edf1ee}
+#specialty-organics .mi-card-figure img{width:85%;height:155px;object-fit:contain;transition:transform .25s ease}
+#specialty-organics .mi-card-figure:hover img{transform:scale(1.05)}
+#specialty-organics .mi-card-figure .mi-pill{position:absolute;right:10px;top:10px}
+#specialty-organics .mi-card-body{padding:15px;display:flex;flex-direction:column;gap:10px;flex:1}
+#specialty-organics .mi-card-body h3{font-size:17px;font-weight:800;color:#122d38}
+#specialty-organics .mi-card-body p{font-size:12.5px;font-weight:600;color:#354b55;line-height:1.8}
+#specialty-organics .mi-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#specialty-organics .mi-card-metrics div{padding:7px 9px;border-radius:8px;background:#f1f6f3}
+#specialty-organics .mi-card-metrics span{display:block;font-size:10.5px;color:#52686e;font-weight:700}
+#specialty-organics .mi-card-metrics strong{display:block;font-size:13px;color:#173541;font-weight:800}
+#specialty-organics .mi-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+#specialty-organics .mi-button{border:1px solid #0e5e72;border-radius:9px;padding:9px 14px;background:#155b71;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer}
+#specialty-organics .mi-button:hover{background:#0d455a;color:#fff}
+#specialty-organics .mi-button.mi-outline{background:#fff;color:#154f64;border-color:#c5d7d0}
+#specialty-organics .mi-button.mi-outline:hover{background:#eaf3ef}
+#specialty-organics .mi-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#specialty-organics .mi-decision{background:#fff;border:1px solid var(--mi-line);border-radius:13px;padding:15px}
+#specialty-organics .mi-decision-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#specialty-organics .mi-decision h3{font-size:16px;font-weight:800;margin:8px 0 4px}
+#specialty-organics .mi-decision p{font-size:13px;line-height:1.85;color:#38525c}
+#specialty-organics .mi-decision .mi-next{padding-top:8px;margin-top:8px;border-top:1px solid #edf2ee;font-weight:700}
+#specialty-organics .mi-odoo{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
+#specialty-organics .mi-statlist{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+#specialty-organics .mi-statlist div{background:#f5f8f6;border:1px solid #dfe8e2;border-radius:9px;padding:10px}
+#specialty-organics .mi-statlist strong{font:800 19px/1.4 "Cairo",sans-serif;display:block}
+#specialty-organics .mi-statlist span{display:block;font-size:11px;font-weight:700}
+#specialty-organics .mi-odoo-notice{padding:14px;background:#f6f1e7;border-radius:9px;font-size:13px;line-height:1.8;color:#493f30}
+#specialty-organics .mi-related{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#specialty-organics .mi-related a{font-size:12px;font-weight:800;background:#e9f3ef;border-radius:8px;padding:5px 10px;text-decoration:none}
+#specialty-organics .mi-muted{color:#4f636e;font-size:12px}
+.mi-detail-dialog{border:0;border-radius:17px;padding:0;width:min(920px,95vw);max-width:95vw;max-height:92vh;overflow:auto;background:#fff;color:#142d39;box-shadow:0 28px 90px #10212f99;font-family:"Cairo",Tahoma,Arial,sans-serif}
+.mi-detail-dialog::backdrop{background:#081e2dd6;backdrop-filter:blur(3px)}
+.mi-detail-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 20px;background:#fff;border-bottom:1px solid #dfe6e3}
+.mi-detail-bar strong{font-size:17px}
+.mi-detail-close{border:0;border-radius:9px;background:#f0f4f1;color:#203b46;padding:3px 12px;font-size:25px;cursor:pointer}
+.mi-detail-content{padding:23px}
+.mi-detail-top{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center}
+.mi-detail-top img{display:block;width:100%;max-height:250px;object-fit:contain;background:#f8faf8;border-radius:12px}
+.mi-detail-top h2{font-size:24px;font-weight:800;margin:6px 0 8px}
+.mi-detail-top p{font-size:14px;line-height:1.9}
+.mi-detail-content h3{font-size:18px;margin:20px 0 9px}
+.mi-detail-content p{font-size:13.5px;line-height:1.9}
+.mi-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mi-detail-content .mi-table{min-width:680px}
+.mi-detail-content .mi-quote{padding:12px 15px;background:#f3f7f3;border-right:3px solid #1d7d66;border-radius:9px;font-size:13.5px;font-weight:600}
+#mi-print-sheet{display:none}
+@media(max-width:1090px){
+  #specialty-organics .mi-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #specialty-organics .mi-hero{grid-template-columns:1fr}
+  #specialty-organics .mi-subnav{top:86px}
+}
+@media(max-width:750px){
+  #specialty-organics.mi-page{padding:18px 0 50px}
+  #specialty-organics .mi-hero{padding:20px;border-radius:14px}
+  #specialty-organics .mi-subnav{top:70px}
+  #specialty-organics .mi-visuals,#specialty-organics .mi-decisions,#specialty-organics .mi-odoo{grid-template-columns:1fr}
+  #specialty-organics .mi-section-head{display:block}
+  #specialty-organics .mi-section-head p{margin-top:7px}
+  #specialty-organics .mi-plain-info{display:block}
+  #specialty-organics .mi-plain-info a{display:inline-block;margin-top:6px}
+  #specialty-organics .mi-statlist{grid-template-columns:repeat(2,1fr)}
+  .mi-detail-top{grid-template-columns:1fr}
+  .mi-detail-top img{max-height:220px}
+}
+@media(max-width:480px){
+  #specialty-organics .mi-cards{grid-template-columns:1fr}
+  #specialty-organics .mi-kpis{grid-template-columns:repeat(2,1fr)}
+  #specialty-organics .mi-kpi strong{font-size:24px}
+  #specialty-organics .mi-panel{padding:13px}
+  #specialty-organics .mi-filters input,#specialty-organics .mi-filters select{width:100%;max-width:none}
+  #specialty-organics .mi-chart-row{grid-template-columns:100px 1fr auto}
+}
+@media print {
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body.mi-printing>*:not(#mi-print-sheet){display:none!important}
+  body.mi-printing #mi-print-sheet{display:block!important;font-family:"Cairo",Tahoma,Arial,sans-serif;font-size:10pt;color:#111;line-height:1.6}
+  #mi-print-sheet h1{font-size:19pt;margin:0 0 10pt}
+  #mi-print-sheet h2{font-size:13pt;margin:15pt 0 6pt}
+  #mi-print-sheet p{margin:0 0 8pt}
+  #mi-print-sheet img{max-height:110pt;max-width:100pt;object-fit:contain;float:left;margin:0 12pt 9pt 0}
+  #mi-print-sheet table{width:100%;border-collapse:collapse;direction:rtl;margin:8pt 0}
+  #mi-print-sheet th,#mi-print-sheet td{padding:5pt;border:1px solid #ddd;vertical-align:top;text-align:right;font-size:8.7pt;word-break:break-word}
+  #mi-print-sheet th{background:#eef3ee}
+  #mi-print-sheet a{color:#000;word-break:break-all}
+  #mi-print-sheet .mi-print-page{break-after:page}
+  #mi-print-sheet .mi-print-page:last-child{break-after:auto}
+}
