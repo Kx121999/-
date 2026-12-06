@@ -533,7 +533,7 @@ html[dir="ltr"] #specialty-organics .mi-detail-disclosure>summary{text-align:lef
   </div>
 
   
-<div id="mf-procurement" class="mf-procurement" aria-live="off"></div><section id="mf-landed-cost" class="mf-procurement mp-private"></section><section id="mf-gap-analysis" class="mf-procurement"></section><section id="mf-feasibility" class="mf-procurement mp-private"></section>
+<div id="mf-procurement" class="mf-procurement" aria-live="off"></div><section id="mf-landed-cost" class="mf-procurement mp-private"></section><section id="mf-gap-analysis" class="mf-procurement"></section><section id="mf-feasibility" class="mf-procurement mp-private"></section><section id="mf-risk-review" class="mf-procurement mp-private"></section>
 <div class="specialty-subhead">
     <div><div class="eyebrow">PURCHASED / VERIFIED MARKET SIGNALS</div><h3>المنتجات التي تم شراؤها</h3></div>
     <p>كل بطاقة تعرض أدلة السوق التي استطعنا التحقق منها. عدد القنوات هو <strong>حد أدنى للعروض التي تم رصدها</strong> وليس إجمالي كل المتاجر في الإمارات.</p>
@@ -1222,4 +1222,52 @@ preview();
 render();window.addEventListener('migfarm:languagechange',render);
 })();
 </script><style>@media print{#mf-feasibility{display:none!important}}</style>
+<script id="mf-risk-script">
+(function(){
+'use strict';
+const root=document.getElementById('mf-risk-review');if(!root)return;
+const products=['Bone Meal','AZOMITE','Blood Meal 12-0-0','Epsom Salt','Fish, Blood & Bone','Alfalfa Meal'];
+const cards=[...document.querySelectorAll('#specialty-organics .specialty-card')];
+const vendors=cards.map(c=>[...new Set([...c.querySelectorAll('.mf-supplier-data .mf-supplier-row strong')].map(x=>x.textContent.trim()).filter(Boolean))]);
+const checks=[
+['identity','هوية المورد والترخيص التجاري','Supplier identity and trade licence',true],
+['spec','مطابقة العلامة والتركيبة والمواصفات والعبوة','Matching brand, composition, specifications and pack',true],
+['reg','التحقق من التسجيل والموافقات المطلوبة لدى الجهة المختصة','Applicable registration and approvals verified with competent authority',true],
+['coa','شهادة تحليل الدفعة COA أو ما يثبت الجودة المطلوبة','Batch COA or applicable quality evidence',true],
+['sds','صحيفة بيانات السلامة SDS إن كانت مطلوبة','Safety data sheet SDS where applicable',true],
+['origin','بلد المنشأ والتصنيف الجمركي ومتطلبات الاستيراد','Origin, customs classification and import requirements',true],
+['label','الملصق وتعليمات الاستخدام والتخزين والصلاحية','Label, use instructions, storage and shelf life',true],
+['sample','عينة واختبار الجودة حسب الحاجة','Sample and quality testing as needed',false],
+['terms','عرض سعر رسمي وشروط الدفع والتسليم','Formal quotation, payment and delivery terms',true],
+['continuity','القدرة على التوريد ومصدر بديل','Supply continuity and backup source',false]
+];
+const states=[['unknown','لم يُراجع','Not reviewed'],['pending','قيد التحقق','Pending verification'],['verified','تمت المراجعة مع دليل','Reviewed with evidence'],['failed','مشكلة / غير مطابق','Issue / noncompliant'],['na','غير منطبق مع تبرير','Not applicable with justification']];
+const hints=[
+['تحقق من منشأ المكون الحيواني ونسبة العناصر ومتطلبات الاستيراد ذات الصلة.','Check animal ingredient origin, nutrient analysis and applicable import requirements.'],
+['تحقق من مصدر المعدن والتحليل ومواصفات الملوثات حسب المتطلبات المنطبقة.','Check mineral origin, analysis and contaminant specifications as applicable.'],
+['تحقق من التركيبة 12-0-0 ومنشأ المكون الحيواني ومتطلبات الاستيراد ذات الصلة.','Check the 12-0-0 formula, animal ingredient origin and applicable import requirements.'],
+['تحقق من نوع كبريتات المغنيسيوم ودرجة النقاوة والتحليل الزراعي.','Check magnesium sulfate type, purity and agricultural analysis.'],
+['تحقق من المكونات الحيوانية ونسب العناصر والملصق ومتطلبات الاستيراد.','Check animal ingredients, nutrient analysis, label and import requirements.'],
+['تحقق من أن الصنف مخصص للتسميد لا الأعلاف ومن التحليل والمواصفات.','Verify fertilizer rather than feed grade, analysis and specifications.']
+];
+const key='migfarm-risk-review-v1';let records={};try{let x=JSON.parse(localStorage.getItem(key)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))records=x}catch(e){}
+let product=0,vendor=vendors[0]?.[0]||'',draft={};
+const en=()=>document.documentElement.lang==='en',t=(a,b)=>en()?b:a,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=()=>product+'|'+vendor;
+function load(){draft=JSON.parse(JSON.stringify(records[id()]||{}))}
+function assessment(d){let done=0,failed=0,critical=0,missing=0;for(const [k,,,c] of checks){const x=d[k]||{},verified=['verified','na'].includes(x.state)&&String(x.evidence||'').trim();if(verified)done++;if(x.state==='failed')failed++;if(c&&!verified)critical++;if(['verified','na'].includes(x.state)&&!verified)missing++}return {done,failed,critical,missing,ready:done===checks.length&&!failed&&!critical}}
+function render(){const options=vendors[product]||[];root.innerHTML='<h3>'+t('مراجعة مخاطر الاستيراد واعتماد المورد','Import risk & supplier due diligence')+'</h3><p class="mp-note">'+t('قائمة مراجعة داخلية وليست موافقة قانونية أو شهادة مطابقة. تحقق من المتطلبات السارية للمنتج مع الجهة المختصة والمخلص الجمركي قبل الشراء. لا تُرفع المستندات أو الأدلة إلى GitHub.','Internal checklist, not legal approval or certification. Verify current product-specific requirements with the competent authority and customs broker before purchase. Documents and evidence are not uploaded to GitHub.')+'</p><div class="mp-grid"><label>'+t('المنتج','Product')+'<select id="mr-product">'+products.map((p,i)=>'<option value="'+i+'" '+(i===product?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label><label>'+t('المورد','Supplier')+'<select id="mr-vendor">'+options.map(v=>'<option '+(vendor===v?'selected':'')+' value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></label></div><p class="mp-note">'+t(...hints[product])+'</p><div id="mr-summary" class="mp-grid" aria-live="polite"></div><div class="mp-scroll"><table><thead><tr><th>'+t('بند المراجعة','Review item')+'</th><th>'+t('الحالة','Status')+'</th><th>'+t('مرجع الدليل أو سبب عدم الانطباق','Evidence reference or N/A justification')+'</th></tr></thead><tbody>'+checks.map(([k,a,b,c])=>{const x=draft[k]||{};return '<tr><td>'+t(a,b)+(c?'<br><small>'+t('بند حاسم','Critical check')+'</small>':'')+'</td><td><select id="mr-'+k+'" aria-label="'+esc(t(a,b))+'">'+states.map(([v,a,b])=>'<option value="'+v+'" '+((x.state||'unknown')===v?'selected':'')+'>'+t(a,b)+'</option>').join('')+'</select></td><td><input id="mr-e-'+k+'" aria-label="'+esc(t('مرجع الدليل: ','Evidence: ')+t(a,b))+'" value="'+esc(x.evidence||'')+'"></td></tr>'}).join('')+'</tbody></table></div><p><small>'+t('حالة تمت المراجعة أو غير منطبق لا تُحسب مكتملة من دون مرجع أو تبرير مكتوب. حتى اكتمال القائمة لا يعتمد المورد تلقائيًا.','Reviewed or not applicable is counted complete only with written evidence or justification. Completing the checklist never automatically approves a supplier.')+'</small></p><div class="mp-actions"><button id="mr-save" type="button">'+t('حفظ المراجعة محليًا','Save review locally')+'</button><button id="mr-export" type="button">'+t('تصدير المراجعات CSV','Export reviews CSV')+'</button><button id="mr-reset" type="button">'+t('مسح مراجعة المورد المحلية','Clear local supplier review')+'</button></div><div id="mr-feedback" role="status"></div><p><small>'+t('التخزين في المتصفح فقط، دون صلاحيات أو تشفير خاص. لا تحفظ بيانات سرية أو أرقام وثائق حساسة على جهاز مشترك.','Browser-only storage without authentication or dedicated encryption. Do not store confidential data or sensitive document numbers on shared devices.')+'</small></p>';
+const q=k=>root.querySelector('#mr-'+k);
+function read(){for(const [k] of checks)draft[k]={state:q(k).value,evidence:q('e-'+k).value}}
+function preview(){read();const x=assessment(draft);const label=x.failed?t('مشكلة تستلزم المعالجة','Issue requires resolution'):x.ready?t('جاهز للمراجعة النهائية فقط','Ready for final review only'):x.critical?t('بنود حاسمة غير مكتملة','Critical checks incomplete'):t('المراجعة غير مكتملة','Review incomplete');q('summary').innerHTML=[[x.done+'/'+checks.length,'بنود مكتملة بدليل','Checks with evidence'],[x.critical,'بنود حاسمة غير مكتملة','Incomplete critical checks'],[x.failed,'مشكلات مسجلة','Recorded issues'],[label,'حالة المراجعة الداخلية','Internal review status']].map(([v,a,b])=>'<div class="mp-kpi"><b>'+esc(v)+'</b>'+t(a,b)+'</div>').join('')}
+q('product').onchange=()=>{product=Number(q('product').value);vendor=vendors[product]?.[0]||'';load();render()};q('vendor').onchange=()=>{vendor=q('vendor').value;load();render()};
+for(const [k] of checks){q(k).onchange=preview;q('e-'+k).oninput=preview}
+function persist(next){try{localStorage.setItem(key,JSON.stringify(next));records=next;return true}catch(e){return false}}
+q('save').onclick=()=>{read();if(!vendor)return;const x=assessment(draft);if(x.missing){q('feedback').textContent=t('أضف مرجع الدليل أو التبرير للبنود المحددة.','Add evidence references or justifications for marked checks.');return}q('feedback').textContent=persist({...records,[id()]:{...draft,reviewedAt:new Date().toISOString()}})?t('تم الحفظ محليًا','Saved locally'):t('تعذر الحفظ','Unable to save')};
+q('reset').onclick=()=>{if(!confirm(t('حذف مراجعة هذا المورد من المتصفح؟','Delete this supplier review from the browser?')))return;const next={...records};delete next[id()];if(persist(next)){load();render()}else q('feedback').textContent=t('تعذر الحذف','Unable to delete')};
+q('export').onclick=()=>{const rows=[['Product','Supplier','Check','Critical','Status','Evidence reference','Saved date'],...Object.entries(records).flatMap(([id,d])=>{const i=id.indexOf('|'),p=Number(id.slice(0,i));return checks.map(([k,,b,c])=>[products[p]||'',id.slice(i+1),b,c?'Yes':'No',d[k]?.state||'unknown',d[k]?.evidence||'',d.reviewedAt||''])})];const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const u=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='migfarm-supplier-risk-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+preview()}
+load();render();window.addEventListener('migfarm:languagechange',render);
+})();
+</script><style>@media print{#mf-risk-review{display:none!important}}</style>
 </body></html>
