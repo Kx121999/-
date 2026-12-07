@@ -1,0 +1,37 @@
+/* MIG FARM management reports. Uses documented market data and optional browser-local operational data. */
+(function(){
+'use strict';
+const root=document.getElementById('mf-management-reports'),audit=window.MIG_EVIDENCE_AUDIT;if(!root||!audit)return;
+const ids=['bone','azomite','blood','epsom','fish','alfalfa'],names=Object.fromEntries(audit.products.map(p=>[p.id,p.name]));
+const en=()=>document.documentElement.lang==='en',t=(a,b)=>en()?b:a,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'&&Array.isArray(v)===Array.isArray(f)?v:f}catch{return f}};
+const cards=[...document.querySelectorAll('#specialty-organics .specialty-card')];
+const suppliers=cards.flatMap((c,i)=>[...new Set([...c.querySelectorAll('.mf-supplier-row strong')].map(x=>x.textContent.trim()))].map(name=>({product:ids[i],name,key:ids[i]+'|'+name})));
+let product='all',includeLocal=false,reportType='summary';
+function productRows(){
+ const tracker=read('migfarm-procurement-local-v1',{}),market=read('migfarm-market-history-v1',[]),follow=read('migfarm-supplier-followup-v1',{});
+ return ids.map(id=>{
+  const offers=(audit.offers||[]).filter(o=>o.product===id), sups=suppliers.filter(s=>s.product===id);
+  const exact=offers.filter(o=>o.match==='exact'&&o.channel==='local'&&o.stock==='available').length;
+  const contacted=sups.filter(s=>['contacted','awaiting','received','negotiation','approved'].includes(tracker[s.key]?.status)).length;
+  const due=sups.filter(s=>follow[s.key]?.due).length;
+  const rechecks=market.filter(r=>r.id&&offers.some(o=>o.id===r.id)).length;
+  return {id,name:names[id]||id,offers,sups,exact,contacted,due,rechecks};
+ })
+}
+function reportTitle(){return reportType==='summary'?t('تقرير الإدارة المختصر','Management summary'):reportType==='supplier'?t('تقرير الموردين','Supplier report'):t('تقرير السوق والأسعار','Market & price report')}
+function renderReport(rows){
+ if(reportType==='supplier') return rows.map(x=>'<section class="mr-card"><h4>'+esc(x.name)+'</h4><p>'+t('جهات التوريد المسجلة: ','Recorded suppliers: ')+x.sups.length+(includeLocal?' · '+t('تم التواصل: ','Contacted: ')+x.contacted+' · '+t('لها موعد متابعة: ','With follow-up date: ')+x.due:'')+'</p><ul>'+x.sups.map(s=>'<li>'+esc(s.name)+(includeLocal&&read('migfarm-procurement-local-v1',{})[s.key]?.status?' — '+esc(read('migfarm-procurement-local-v1',{})[s.key].status):'')+'</li>').join('')+'</ul></section>').join('');
+ if(reportType==='market') return rows.map(x=>'<section class="mr-card"><h4>'+esc(x.name)+'</h4><p>'+t('العروض المرصودة: ','Observed listings: ')+x.offers.length+' · '+t('عروض محلية مطابقة ومتاحة وقت الرصد: ','Exact local listings available when observed: ')+x.exact+(includeLocal?' · '+t('مراجعات سوق محلية: ','Local market rechecks: ')+x.rechecks:'')+'</p><div class="mp-scroll"><table><thead><tr><th>'+t('المتجر','Store')+'</th><th>'+t('العلامة','Brand')+'</th><th>'+t('السعر','Price')+'</th><th>'+t('التوفر','Stock')+'</th><th>'+t('المطابقة','Match')+'</th></tr></thead><tbody>'+x.offers.map(o=>'<tr><td>'+esc(o.store)+'</td><td>'+esc(o.brand)+'</td><td>'+esc(o.price)+' AED</td><td>'+esc(o.stock)+'</td><td>'+esc(o.match)+'</td></tr>').join('')+'</tbody></table></div></section>').join('');
+ return rows.map(x=>'<section class="mr-card"><h4>'+esc(x.name)+'</h4><div class="mp-grid">'+[[x.offers.length,'عروض مرصودة','Observed listings'],[x.exact,'عروض محلية مطابقة متاحة','Exact local available'],[x.sups.length,'جهات توريد','Suppliers'],...(includeLocal?[[x.contacted,'تم التواصل','Contacted'],[x.rechecks,'مراجعات سوق','Market rechecks']]:[])].map(([v,a,b])=>'<div class="mp-kpi"><b>'+v+'</b>'+t(a,b)+'</div>').join('')+'</div><p>'+t('البيانات السوقية تمثل عينة موثقة وليست حصرًا للسوق أو بيانات مبيعات.','Market data is a documented sample, not a market census or sales data.')+'</p></section>').join('')
+}
+function render(){
+ const all=productRows(),rows=all.filter(x=>product==='all'||x.id===product);
+ root.innerHTML='<h3>'+t('التقارير الذكية للإدارة','Management reports')+'</h3><p class="mp-note">'+t('تقارير داخلية مبنية على البيانات الموثقة في المشروع، مع إمكانية تضمين بيانات التشغيل المحلية الموجودة على هذا المتصفح.','Internal reports based on documented project data, with optional browser-local operational data.')+'</p><div class="mp-grid"><label>'+t('نوع التقرير','Report type')+'<select id="mr-type">'+[['summary','مختصر الإدارة','Management summary'],['supplier','الموردون','Suppliers'],['market','السوق والأسعار','Market & prices']].map(([v,a,b])=>'<option value="'+v+'" '+(reportType===v?'selected':'')+'>'+t(a,b)+'</option>').join('')+'</select></label><label>'+t('المنتج','Product')+'<select id="mr-product"><option value="all">'+t('المنتجات الستة','All six products')+'</option>'+ids.map(id=>'<option value="'+id+'" '+(product===id?'selected':'')+'>'+esc(names[id])+'</option>').join('')+'</select></label><label style="display:flex;align-items:center;gap:8px"><input id="mr-local" type="checkbox" style="width:auto" '+(includeLocal?'checked':'')+'>'+t('تضمين بيانات التشغيل المحلية','Include local operational data')+'</label></div><div id="mr-report"><h4>'+reportTitle()+'</h4><p><small>'+t('تاريخ الإنشاء: ','Generated: ')+new Date().toLocaleDateString(en()?'en-GB':'ar-AE')+'</small></p>'+renderReport(rows)+'</div><div class="mp-actions"><button id="mr-print" type="button">'+t('طباعة / حفظ PDF','Print / save PDF')+'</button><button id="mr-copy" type="button">'+t('نسخ الملخص','Copy summary')+'</button></div><p id="mr-status" role="status"></p><small>'+t('عند تضمين البيانات المحلية، راجع الخصوصية قبل مشاركة التقرير خارج الشركة.','When local data is included, review privacy before sharing outside the company.')+'</small>';
+ const q=k=>root.querySelector('#mr-'+k);
+ q('type').onchange=e=>{reportType=e.target.value;render()};q('product').onchange=e=>{product=e.target.value;render()};q('local').onchange=e=>{includeLocal=e.target.checked;render()};
+ q('print').onclick=()=>{if(includeLocal&&!confirm(t('التقرير يتضمن بيانات تشغيل محلية. هل تريد المتابعة؟','This report includes local operational data. Continue?')))return;const w=window.open('','_blank');if(!w){q('status').textContent=t('اسمح بالنوافذ المنبثقة للطباعة','Allow pop-ups to print');return}w.opener=null;w.document.write('<!doctype html><html lang="'+(en()?'en':'ar')+'" dir="'+(en()?'ltr':'rtl')+'"><head><meta charset="utf-8"><title>MIG FARM '+esc(reportTitle())+'</title><style>body{font:14px/1.6 Arial,Tahoma,sans-serif;margin:24px;color:#19352B}h1{font-size:24px}.mr-card{break-inside:avoid;border-bottom:1px solid #ccc;padding:12px 0}.mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mp-kpi{border:1px solid #ddd;padding:8px}.mp-kpi b{display:block;font-size:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6px;text-align:start}</style></head><body><h1>MIG FARM — '+esc(reportTitle())+'</h1>'+root.querySelector('#mr-report').innerHTML+'</body></html>');w.document.close();w.focus();w.print()};
+ q('copy').onclick=async()=>{const txt=root.querySelector('#mr-report').innerText;try{await navigator.clipboard.writeText(txt);q('status').textContent=t('تم نسخ الملخص','Summary copied')}catch{q('status').textContent=t('تعذر النسخ','Unable to copy')}};
+}
+render();window.addEventListener('migfarm:languagechange',render);
+})();
